@@ -87,7 +87,7 @@ fun QuestionBankScreen(questions: List<QuestionEntity>) {
             }
         }
         if (visible.isEmpty()) {
-            item { InfoBanner("প্রশ্ন লোড হচ্ছে…", "Loading questions…") }
+            item { InfoBanner("এখনও কোনো প্রশ্ন প্রকাশিত হয়নি।", "No questions published yet. Sync or add real questions from admin.") }
         } else {
             items(visible, key = { it.id }) { question ->
                 QuestionCard(
@@ -110,7 +110,7 @@ private fun QuestionCard(
 ) {
     val options = question.optionList()
     GlassCard {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             GlassPill(question.subject)
             GlassPill("Practice")
         }

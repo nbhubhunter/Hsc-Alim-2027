@@ -8,6 +8,9 @@ import com.google.gson.Gson
 data class DatabasePayload(
     val version: Int = 0,
     val updatedAt: String = "",
+    val maintenanceMode: Boolean = false,
+    val apkUrl: String = "",
+    val siteName: String = "",
     val items: List<ContentItemDto> = emptyList(),
     val questions: List<QuestionDto> = emptyList()
 )

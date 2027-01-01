@@ -16,9 +16,15 @@ data class SyncResult(
     val success: Boolean,
     val messageBn: String,
     val messageEn: String,
-    val syncedAt: Long
+    val syncedAt: Long,
+    val apkUrl: String = "",
+    val maintenanceMode: Boolean = false
 )
 
+/**
+ * Room is the offline source of truth. Remote data is fully parsed and validated before
+ * a single transaction replaces the cache, so a bad response cannot erase working data.
+ */
 class AppRepository(context: Context) {
     private val appContext = context.applicationContext
     private val db = AppDatabase.get(appContext)
@@ -36,9 +42,15 @@ class AppRepository(context: Context) {
 
     suspend fun seedIfNeeded() = withContext(Dispatchers.IO) {
         if (db.contentDao().count() == 0 && db.questionDao().count() == 0) {
-            val json = appContext.assets.open("seed_database.json").bufferedReader().use { it.readText() }
-            val payload = gson.fromJson(json, DatabasePayload::class.java)
-            savePayload(payload)
+            val json = runCatching {
+                appContext.assets.open("seed_database.json").bufferedReader().use { it.readText() }
+            }.getOrNull() ?: return@withContext
+            val payload = runCatching { gson.fromJson(json, DatabasePayload::class.java) }.getOrNull()
+            if (payload != null && validatePayload(payload) == null &&
+                (payload.items.isNotEmpty() || payload.questions.isNotEmpty())
+            ) {
+                savePayload(payload)
+            }
         }
     }
 
@@ -46,9 +58,7 @@ class AppRepository(context: Context) {
         try {
             val request = Request.Builder()
                 .url(RemoteConfig.DATABASE_URL)
-                // GitHub Contents API returns the raw file with this media type.
-                .header("Accept", "application/vnd.github.raw+json")
-                .header("X-GitHub-Api-Version", "2022-11-28")
+                .header("Accept", "application/json")
                 .header("User-Agent", "Hsc-Alim-2027-Android")
                 .build()
             client.newCall(request).execute().use { response ->
@@ -61,14 +71,25 @@ class AppRepository(context: Context) {
                     )
                 }
                 val body = response.body?.string().orEmpty()
+                if (body.length > MAX_PAYLOAD_CHARS) {
+                    return@withContext invalidResponse("Payload is too large")
+                }
                 val payload = parsePayload(body)
-                if (payload.version <= 0 || (payload.items.isEmpty() && payload.questions.isEmpty())) {
+                val validationError = validatePayload(payload)
+                if (validationError != null) return@withContext invalidResponse(validationError)
+                if (payload.maintenanceMode) {
                     return@withContext SyncResult(
                         false,
-                        "ডাটাবেসের ফরম্যাট ঠিক নেই; saved cache রাখা হয়েছে।",
-                        "The database format is invalid; saved cache was kept.",
-                        0L
+                        "ওয়েবসাইটে maintenance mode চালু আছে; saved cache ব্যবহার করা হচ্ছে।",
+                        "The website is in maintenance mode; showing the saved cache.",
+                        0L,
+                        payload.apkUrl,
+                        maintenanceMode = true
                     )
+                }
+                // An empty remote response is not allowed to wipe a working offline cache.
+                if (payload.items.isEmpty() && payload.questions.isEmpty()) {
+                    return@withContext invalidResponse("No published content")
                 }
                 savePayload(payload)
                 val now = System.currentTimeMillis()
@@ -79,14 +100,15 @@ class AppRepository(context: Context) {
                     true,
                     "ডাটাবেস আপডেট হয়েছে; offline cache তৈরি।",
                     "Database updated; offline cache is ready.",
-                    now
+                    now,
+                    payload.apkUrl
                 )
             }
         } catch (e: Exception) {
             SyncResult(
                 false,
-                "ইন্টারনেট unavailable; saved cache ব্যবহার করা হচ্ছে।",
-                "Internet is unavailable; using the saved cache.",
+                "ইন্টারনেট বা ডাটাবেস unavailable; saved cache ব্যবহার করা হচ্ছে।",
+                "Internet or database is unavailable; using the saved cache.",
                 0L
             )
         }
@@ -116,7 +138,6 @@ class AppRepository(context: Context) {
         val contentRows = payload.items.map { it.toEntity(now) }
         val questionRows = payload.questions.map { it.toEntity(gson, now) }
         db.withTransaction {
-            // Replace only after the complete payload has been parsed and validated.
             db.contentDao().deleteAll()
             db.questionDao().deleteAll()
             db.contentDao().upsertAll(contentRows)
@@ -124,13 +145,23 @@ class AppRepository(context: Context) {
         }
     }
 
+    private fun invalidResponse(detail: String): SyncResult = SyncResult(
+        false,
+        "ডাটাবেসের ফরম্যাট ঠিক নেই; saved cache রাখা হয়েছে।",
+        "The database format is invalid ($detail); saved cache was kept.",
+        0L
+    )
+
     private fun parsePayload(body: String): DatabasePayload {
+        if (body.isBlank()) throw IllegalArgumentException("Empty response")
         val direct = runCatching { gson.fromJson(body, DatabasePayload::class.java) }.getOrNull()
         if (direct != null && direct.version > 0) return direct
 
         // Also accept the normal GitHub Contents API JSON response for easy maintenance.
         val wrapper = gson.fromJson(body, GitHubContent::class.java)
-        val encoded = wrapper.content ?: throw IllegalArgumentException("Missing content")
+            ?: throw IllegalArgumentException("Missing content")
+        val encoded = wrapper.content
+            ?: throw IllegalArgumentException("Missing content")
         val decoded = String(
             Base64.decode(encoded.replace("\\n", "").replace("\n", ""), Base64.DEFAULT),
             Charsets.UTF_8
@@ -139,5 +170,33 @@ class AppRepository(context: Context) {
             ?: throw IllegalArgumentException("Empty database")
     }
 
+    private fun validatePayload(payload: DatabasePayload): String? {
+        if (payload.version <= 0) return "invalid version"
+        val contentIds = payload.items.map { it.id }
+        if (contentIds.any { it.isBlank() } || contentIds.distinct().size != contentIds.size) {
+            return "invalid or duplicate content id"
+        }
+        if (payload.items.any { it.titleBn.isBlank() || it.titleEn.isBlank() }) {
+            return "content requires bilingual titles"
+        }
+        val questionIds = payload.questions.map { it.id }
+        if (questionIds.any { it.isBlank() } || questionIds.distinct().size != questionIds.size) {
+            return "invalid or duplicate question id"
+        }
+        if (payload.questions.any { question ->
+                question.questionBn.isBlank() || question.questionEn.isBlank() ||
+                    question.options.size != 4 || question.correctOption !in question.options.indices ||
+                    question.options.any { it.bn.isBlank() || it.en.isBlank() }
+            }
+        ) {
+            return "question requires bilingual text and four valid options"
+        }
+        return null
+    }
+
     private data class GitHubContent(val content: String? = null)
+
+    private companion object {
+        const val MAX_PAYLOAD_CHARS = 5_000_000
+    }
 }

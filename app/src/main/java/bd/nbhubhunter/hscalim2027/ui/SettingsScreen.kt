@@ -66,10 +66,27 @@ fun SettingsScreen(
                 }
             }
         }
+        if (state.maintenanceMode) {
+            item {
+                InfoBanner(
+                    "ওয়েবসাইট maintenance mode চালু আছে। saved cache নিরাপদ আছে।",
+                    "Website maintenance mode is on. Your saved cache is safe."
+                )
+            }
+        }
+        if (state.apkUrl.isNotBlank()) {
+            item {
+                GlassCard {
+                    Text("Android APK / APK", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Website থেকে প্রকাশিত installable APK ডাউনলোড করুন।", style = MaterialTheme.typography.bodySmall)
+                    OpenLinkButton(state.apkUrl, "APK ডাউনলোড", "Download APK")
+                }
+            }
+        }
         item {
             GlassCard {
                 Text("Cache / cache", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Reset restores the bundled seed data. Bookmarks are kept.", style = MaterialTheme.typography.bodySmall)
+                Text("Reset clears online cache and restores bundled content when available. Bookmarks are kept.", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 TextButton(onClick = { confirmReset = true }) { Text("Reset cache / cache reset") }
             }
@@ -88,7 +105,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text("Reset offline cache?") },
-            text = { Text("This replaces cached content with the bundled seed data. Your bookmarks will be kept.") },
+            text = { Text("This clears cached online content and restores bundled content when available. Your bookmarks will be kept.") },
             confirmButton = {
                 TextButton(onClick = {
                     confirmReset = false

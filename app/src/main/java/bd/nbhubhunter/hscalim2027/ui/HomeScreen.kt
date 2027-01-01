@@ -2,11 +2,14 @@ package bd.nbhubhunter.hscalim2027.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -70,9 +73,9 @@ fun HomeScreen(
         item {
             GlassCard {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    androidx.compose.foundation.layout.Box(
+                    Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(54.dp)
                             .backgroundGlassIcon()
                     ) {
                         Icon(
@@ -96,24 +99,23 @@ fun HomeScreen(
         item {
             Text("সব সেবা / All services", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
-        items(services.chunked(2)) { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { service ->
-                    ServiceCard(service, Modifier.weight(1f)) { onNavigate(service.route) }
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            }
-        }
+        item { ServiceGrid(onNavigate = onNavigate) }
         item {
             Text("সাম্প্রতিক নোটিশ / Latest notices", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
         val notices = items.filter { it.type == "notice" }.take(3)
         if (notices.isEmpty()) {
-            item { InfoBanner("নোটিশ লোড হচ্ছে…", "Loading notices…") }
+            item {
+                InfoBanner(
+                    "এখনও কোনো প্রকাশিত নোটিশ নেই। অনলাইন sync বা ওয়েবসাইট থেকে নতুন তথ্য যোগ করুন।",
+                    "No published notices yet. Sync online or add real content from the website admin."
+                )
+            }
         } else {
             items(notices, key = { it.id }) { notice ->
                 GlassCard(onClick = { onNavigate("detail/${notice.id}") }) {
                     GlassPill(typeLabel(notice.type))
+                    Spacer(Modifier.height(8.dp))
                     Text(notice.titleBn, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(notice.titleEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text("Open detail ↗", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -131,15 +133,42 @@ fun HomeScreen(
     }
 }
 
+/** One column on small phones and two columns when there is enough width. */
+@Composable
+private fun ServiceGrid(onNavigate: (String) -> Unit) {
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        if (maxWidth < 430.dp) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                services.forEach { service ->
+                    ServiceCard(service, Modifier.fillMaxWidth()) { onNavigate(service.route) }
+                }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                services.chunked(2).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { service ->
+                            ServiceCard(service, Modifier.weight(1f)) { onNavigate(service.route) }
+                        }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ServiceCard(service: ServiceLink, modifier: Modifier, onClick: () -> Unit) {
-    GlassCard(modifier = modifier.height(184.dp), onClick = onClick) {
+    // Minimum height keeps the grid tidy; content can grow instead of being clipped.
+    GlassCard(modifier = modifier.heightIn(min = 176.dp), onClick = onClick) {
         Icon(service.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
         Spacer(Modifier.height(10.dp))
         Text(service.titleBn, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         Text(service.titleEn, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        Text(service.descriptionBn, style = MaterialTheme.typography.bodySmall, maxLines = 2)
-        Spacer(Modifier.weight(1f))
+        Text(service.descriptionBn, style = MaterialTheme.typography.bodySmall, maxLines = 3)
+        Text(service.descriptionEn, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+        Spacer(Modifier.height(10.dp))
         Text("Open ↗", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

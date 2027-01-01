@@ -19,7 +19,9 @@ data class AppUiState(
     val lastSyncAt: Long = 0L,
     val messageBn: String = "Offline cache ready",
     val messageEn: String = "Offline cache ready",
-    val isError: Boolean = false
+    val isError: Boolean = false,
+    val apkUrl: String = "",
+    val maintenanceMode: Boolean = false
 )
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
@@ -90,7 +92,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 lastSyncAt = if (result.success) result.syncedAt else uiState.lastSyncAt,
                 messageBn = result.messageBn,
                 messageEn = result.messageEn,
-                isError = !result.success
+                isError = !result.success,
+                apkUrl = result.apkUrl.ifBlank { uiState.apkUrl },
+                maintenanceMode = result.maintenanceMode
             )
         }
     }
@@ -103,8 +107,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.resetCache()
             uiState = uiState.copy(
-                messageBn = "Cache reset; bundled data restored.",
-                messageEn = "Cache reset; bundled data restored.",
+                messageBn = "Cache reset করা হয়েছে; উপলব্ধ bundled content restore হয়েছে।",
+                messageEn = "Cache reset; bundled content restored when available.",
                 isError = false
             )
         }

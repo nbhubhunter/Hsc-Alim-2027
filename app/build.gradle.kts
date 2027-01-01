@@ -9,12 +9,19 @@ android {
     namespace = "bd.nbhubhunter.hscalim2027"
     compileSdk = 35
 
+    // Set CONTENT_API_URL in local.properties or CI to the deployed Vercel /api/content URL.
+    // The GitHub URL remains a safe fallback for the existing bundled content workflow.
+    val contentApiUrl = providers.gradleProperty("CONTENT_API_URL")
+        .orElse("https://raw.githubusercontent.com/nbhubhunter/Hsc-Alim-2027/main/database.json")
+        .get()
+
     defaultConfig {
         applicationId = "bd.nbhubhunter.hscalim2027"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        buildConfigField("String", "CONTENT_API_URL", "\"${contentApiUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

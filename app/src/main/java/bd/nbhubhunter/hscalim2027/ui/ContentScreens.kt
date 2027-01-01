@@ -94,7 +94,7 @@ fun ContentListScreen(
             }
         }
         item {
-            Text("${visibleItems.size} item(s)", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("${visibleItems.size} item(s) / আইটেম", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (visibleItems.isEmpty()) {
             item {
@@ -123,7 +123,7 @@ private fun ContentCard(
     GlassCard(onClick = onOpen) {
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     GlassPill(typeLabel(item.type))
                     if (item.verified) GlassPill("Verified ✓")
                 }
@@ -207,7 +207,7 @@ fun DetailScreen(
     ) {
         item {
             GlassCard {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     GlassPill(typeLabel(item.type))
                     if (item.verified) GlassPill("Verified source ✓")
                     else GlassPill("Verify before use")
@@ -277,7 +277,7 @@ fun SourcesScreen(items: List<ContentItemEntity>) {
             GlassCard {
                 Text("Online + offline analysis", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    "GitHub-hosted JSON → OkHttp → Room SQLite. A valid remote payload replaces the cache in one transaction. If the network or source fails, the previous cache remains available.",
+                    "Vercel/Turso JSON API (or GitHub fallback) → OkHttp → Room SQLite. A fully validated remote payload replaces the cache in one transaction. If the network or source fails, the previous cache remains available.",
                     style = MaterialTheme.typography.bodySmall
                 )
             }

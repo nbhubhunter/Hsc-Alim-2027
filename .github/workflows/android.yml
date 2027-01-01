@@ -3,7 +3,9 @@ name: Build native Android APK
 on:
   push:
     branches:
+      - main
       - arena/bd52e40b-hsc-alim-2027
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -24,8 +26,8 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+      - name: Run unit tests and build debug APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:

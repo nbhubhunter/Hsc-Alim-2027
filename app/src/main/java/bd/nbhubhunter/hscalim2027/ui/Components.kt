@@ -159,31 +159,33 @@ fun ScreenTitle(
 @Composable
 fun SyncStatusBanner(state: AppUiState, onRefresh: () -> Unit) {
     GlassCard {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(
-                imageVector = if (state.isOnline) Icons.Rounded.CloudDone else Icons.Rounded.CloudOff,
-                contentDescription = null,
-                tint = if (state.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp)
-            )
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    if (state.isOnline) "Online + offline cache" else "Offline cache",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(
+                    imageVector = if (state.isOnline) Icons.Rounded.CloudDone else Icons.Rounded.CloudOff,
+                    contentDescription = null,
+                    tint = if (state.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(28.dp)
                 )
-                Text(state.messageBn, style = MaterialTheme.typography.bodySmall)
-                Text(state.messageEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (state.lastSyncAt > 0L) {
-                    Text("Last sync: ${formatTimestamp(state.lastSyncAt)}", style = MaterialTheme.typography.labelSmall)
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        if (state.maintenanceMode) "Maintenance mode" else if (state.isOnline) "Online + offline cache" else "Offline cache",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(state.messageBn, style = MaterialTheme.typography.bodySmall)
+                    Text(state.messageEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (state.lastSyncAt > 0L) {
+                        Text("Last sync: ${formatTimestamp(state.lastSyncAt)}", style = MaterialTheme.typography.labelSmall)
+                    }
                 }
             }
             if (state.isSyncing) {
                 CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
             } else {
-                TextButton(onClick = onRefresh) {
+                TextButton(onClick = onRefresh, modifier = Modifier.align(Alignment.End)) {
                     Icon(Icons.Rounded.Refresh, contentDescription = "Refresh", modifier = Modifier.size(20.dp))
-                    Text("Sync")
+                    Text("Sync / সিঙ্ক")
                 }
             }
         }

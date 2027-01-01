@@ -8,3 +8,11 @@ app/build/
 artifacts/
 *.apk
 *.apks
+web/node_modules/
+web/.next/
+web/.env
+web/.env.*
+!web/.env.example
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
