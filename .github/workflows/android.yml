@@ -24,25 +24,8 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Build debug APK with diagnostics
-        shell: bash
-        run: |
-          set +e
-          ./gradlew --no-daemon assembleDebug > /tmp/hsc-alim-build.log 2>&1
-          status=$?
-          if [ "$status" -ne 0 ]; then
-            echo "Gradle build failed; final diagnostic lines follow"
-            tail -100 /tmp/hsc-alim-build.log | sed 's/%/%25/g' | while IFS= read -r line; do
-              echo "::error::$line"
-            done
-            {
-              echo '### Gradle failure output'
-              echo '```text'
-              tail -120 /tmp/hsc-alim-build.log
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$status"
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
