@@ -29,15 +29,15 @@ This is intentional: a polished but incorrect exam date would be more harmful th
 
 ## 3. Free online database analysis
 
-A paid backend is unnecessary for the content use case. The selected design is:
+A paid backend is unnecessary for the content use case. The implemented design is:
 
-- a public JSON file in this GitHub repository;
-- GitHub Contents API with `Accept: application/vnd.github.raw+json` (no token required for a public repository, subject to GitHub's normal rate limits);
-- OkHttp for network access;
-- Room SQLite as the persistent offline cache;
+- a server-only Turso database accessed by the Vercel Next.js API;
+- a public `/api/content` payload for the Android client, with no admin credential in the response;
+- a public GitHub JSON file as a fallback when the website has not been deployed;
+- OkHttp for network access and Room SQLite as the persistent offline cache;
 - bundled seed JSON for first launch and recovery.
 
-The remote parser also accepts the normal GitHub Contents API JSON response (Base64 `content`) so the source remains easy to maintain. A malformed or incomplete payload is rejected before the existing cache is replaced.
+The remote parser accepts both the website payload and the normal GitHub Contents API JSON response (Base64 `content`). A malformed, incomplete, duplicate or invalid bilingual payload is rejected before the existing cache is replaced. Website maintenance mode and the public APK URL are included in the same non-sensitive configuration payload.
 
 ## 4. Result service analysis
 

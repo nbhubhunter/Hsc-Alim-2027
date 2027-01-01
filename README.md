@@ -1,28 +1,28 @@
-# HSC/Alim 2027 — native Android app
+# HSC/Alim 2027 — Android app + web admin
 
-A bilingual (বাংলা + English), native Android study companion for HSC and Alim 2027. The app is designed to work online and offline, with a free remote JSON database and a Room SQLite cache on the device.
+A bilingual (বাংলা + English) native Android study companion for HSC and Alim 2027, with a public Next.js website and an authenticated administration panel. The app and website are designed to use free infrastructure: Android/Room on the device, Turso for the remote database, and Vercel for the website/API.
 
-## Included services
+## Included app services
 
 - Notice board with official BMEB/NCTB/general-board source links
 - Syllabus, marks-distribution and free textbook links
-- Exam-routine verification screen (no unverified date is presented as final)
+- Exam-routine verification screen; unverified dates are never presented as final
 - Original bilingual MCQ practice with instant feedback and explanations
-- Result lookup through the official portal and an experimental keyless third-party API
-- Offline GPA estimator with fourth-subject bonus and grade scale
-- Bookmarks, full-text search and detail views
-- Sources/research screen and sync/cache settings
-- Light/dark Material 3 theme with HyperOS Liquid Glass-inspired translucent surfaces, gradients, rounded glass cards and borders
+- Result lookup through the official portal and a clearly labelled experimental third-party API
+- Offline GPA estimator with grade scale and an estimate warning
+- Bookmarks, full-text search, detail views and sources/research screen
+- Sync/cache settings, maintenance-mode awareness and website-controlled APK link
+- Light/dark Material 3 theme with HyperOS Liquid Glass-inspired translucent surfaces, gradients, rounded cards, borders and highlights
 
-The app itself has **no ads, subscriptions, in-app purchases or paid backend**. The content database uses GitHub's public API without an API key. The result API is third-party and experimental; it is not represented as an official government API. Official government forms, SMS and other services may have their own fees—the app does not sell or charge for them.
+The app has **no ads, subscriptions, in-app purchases or paid backend**. Official government forms, SMS and other services may have their own fees; the app does not sell or charge for them.
 
-## Online + offline architecture
+## Architecture
 
 ```text
-GitHub database.json
+Vercel /api/content  (public content only; Turso is server-side)
         |
         v
-OkHttp (online refresh, GitHub Contents API raw media type)
+OkHttp (validated online refresh, with GitHub JSON fallback)
         |
         v
 Room SQLite (content_items, questions, bookmarks, sync_metadata)
@@ -31,46 +31,68 @@ Room SQLite (content_items, questions, bookmarks, sync_metadata)
 Jetpack Compose UI (always reads the local cache)
 ```
 
-1. On first launch, `app/src/main/assets/seed_database.json` is loaded into Room if the cache is empty.
-2. A valid remote payload is parsed and validated before it replaces the cache in one database transaction.
-3. If the network or remote source fails, the previous cache remains available.
-4. Bookmarks are stored locally and survive content refreshes.
+1. On first launch, the bundled content seed is loaded only if Room is empty and the seed passes validation.
+2. A remote payload is parsed and fully validated before one transaction replaces the cache. Invalid, empty or oversized payloads leave the previous cache intact.
+3. Website `maintenanceMode` pauses remote replacement while keeping the offline cache available.
+4. Network/source failures preserve the last cached rows and bookmarks.
 5. Roll/registration numbers entered in Result are used only for that request and are not saved by the app.
+6. Turso credentials, admin passwords and admin session tokens are never included in the Android APK or public browser code.
 
-The default remote URL is in `data/RemoteConfig.kt` and points to the public `database.json` on this session's branch. To publish updates, edit the root `database.json`, copy it to `app/src/main/assets/seed_database.json`, and push the same branch. For a production `main`-based app, change the branch/reference in `RemoteConfig.kt` after merging.
+The default Android endpoint is the public `main` branch JSON fallback. To use the deployed website, build with `CONTENT_API_URL=https://<your-project>.vercel.app/api/content` (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 
-## Build
+## Public website and admin panel
 
-Requirements: JDK 17, Android SDK 35 and Gradle 8.9 (the wrapper is included).
+The `web/` directory contains a Next.js App Router application:
+
+- public notices, syllabus, routine, sources, result guidance, privacy and GPA calculator pages;
+- `/api/content` and `/api/app-config` for public app synchronization/configuration;
+- `/admin/login` with an HTTP-only, Secure (production), SameSite=Strict session cookie;
+- authenticated admin pages for content, bilingual questions, student records, app settings and audit history;
+- student records are available only through authenticated admin APIs/pages, never in the public payload;
+- student creation/update requires an explicit consent confirmation and writes an audit event;
+- parameterized SQL, validation, password hashing with bcrypt, signed JWT sessions and security headers.
+
+No demo student, notice, routine or result record is inserted by the schema or setup scripts. Original practice questions are study material, not official board question papers; unverified claims remain labelled.
+
+## Setup and deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Turso, Vercel, admin account and Android endpoint setup. Live deployment requires the repository owner's Turso/Vercel account and environment secrets; this repository does not contain or request those secrets in source control. A free Vercel subdomain is available with a Vercel project. A custom free domain is not guaranteed and depends on the registrar/DNS/provider.
+
+## Build and verification
+
+Android requirements: JDK 17, Android SDK 35 and the included Gradle wrapper.
 
 ```bash
-./gradlew assembleDebug
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-The installable debug APK is generated at:
+Website requirements: Node.js 22+.
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
+```bash
+cd web
+npm ci
+npm run typecheck
+npm run build
 ```
 
-The repository also includes `.github/workflows/android.yml`. A push to `arena/bd52e40b-hsc-alim-2027` (or a manual workflow dispatch) builds the APK in GitHub Actions and uploads it as the `hsc-alim-2027-native-apk` artifact. GitHub Actions is free for public repositories; no paid build service is used.
+GitHub Actions workflows:
 
-## Data and verification policy
+- `.github/workflows/android.yml` — unit tests and installable debug APK artifact;
+- `.github/workflows/web.yml` — website dependency install, TypeScript check and production build;
+- `.github/workflows/ui-audit.yml` — emulator launch, rendered screen capture and screenshot artifact.
 
-- Official sources are linked instead of copying potentially outdated PDFs.
-- Public research about the 2027 routine contained conflicting information. The app therefore shows an official-notice verification warning rather than inventing a routine.
-- Practice questions are original study material, not board question papers.
-- The GPA result is an estimate. The student's marksheet and the education board's rules are final.
-- See [RESEARCH.md](RESEARCH.md) for the research log and source URLs.
+The repository also contains research and verification notes in [RESEARCH.md](RESEARCH.md).
 
 ## Project layout
 
 ```text
 app/src/main/java/bd/nbhubhunter/hscalim2027/
-  data/       Room entities, DAOs, repository, remote and result APIs
-  ui/         Compose theme, glass components and all screens
+  data/       Room entities, DAOs, repository, payload validation and remote APIs
+  ui/         Compose theme, adaptive glass components and all screens
   viewmodel/  sync state, connectivity and bookmark actions
+app/src/test/              payload validation unit tests
 app/src/main/assets/seed_database.json
-database.json                 remote/source-of-truth JSON
-.github/workflows/android.yml native APK build
+database.json                 GitHub fallback content
+web/                          public website, admin panel, Turso schema and setup scripts
+.github/workflows/            Android, website and rendered UI CI
 ```

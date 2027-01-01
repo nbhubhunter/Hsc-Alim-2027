@@ -9,9 +9,10 @@ android {
     namespace = "bd.nbhubhunter.hscalim2027"
     compileSdk = 35
 
-    // Set CONTENT_API_URL in local.properties or CI to the deployed Vercel /api/content URL.
+    // Set CONTENT_API_URL as a Gradle property, environment variable, or CI secret to the Vercel /api/content URL.
     // The GitHub URL remains a safe fallback for the existing bundled content workflow.
     val contentApiUrl = providers.gradleProperty("CONTENT_API_URL")
+        .orElse(providers.environmentVariable("CONTENT_API_URL"))
         .orElse("https://raw.githubusercontent.com/nbhubhunter/Hsc-Alim-2027/main/database.json")
         .get()
 

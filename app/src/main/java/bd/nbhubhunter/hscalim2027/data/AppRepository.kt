@@ -46,7 +46,7 @@ class AppRepository(context: Context) {
                 appContext.assets.open("seed_database.json").bufferedReader().use { it.readText() }
             }.getOrNull() ?: return@withContext
             val payload = runCatching { gson.fromJson(json, DatabasePayload::class.java) }.getOrNull()
-            if (payload != null && validatePayload(payload) == null &&
+            if (payload != null && PayloadValidator.validate(payload) == null &&
                 (payload.items.isNotEmpty() || payload.questions.isNotEmpty())
             ) {
                 savePayload(payload)
@@ -75,7 +75,7 @@ class AppRepository(context: Context) {
                     return@withContext invalidResponse("Payload is too large")
                 }
                 val payload = parsePayload(body)
-                val validationError = validatePayload(payload)
+                val validationError = PayloadValidator.validate(payload)
                 if (validationError != null) return@withContext invalidResponse(validationError)
                 if (payload.maintenanceMode) {
                     return@withContext SyncResult(
@@ -168,30 +168,6 @@ class AppRepository(context: Context) {
         )
         return gson.fromJson(decoded, DatabasePayload::class.java)
             ?: throw IllegalArgumentException("Empty database")
-    }
-
-    private fun validatePayload(payload: DatabasePayload): String? {
-        if (payload.version <= 0) return "invalid version"
-        val contentIds = payload.items.map { it.id }
-        if (contentIds.any { it.isBlank() } || contentIds.distinct().size != contentIds.size) {
-            return "invalid or duplicate content id"
-        }
-        if (payload.items.any { it.titleBn.isBlank() || it.titleEn.isBlank() }) {
-            return "content requires bilingual titles"
-        }
-        val questionIds = payload.questions.map { it.id }
-        if (questionIds.any { it.isBlank() } || questionIds.distinct().size != questionIds.size) {
-            return "invalid or duplicate question id"
-        }
-        if (payload.questions.any { question ->
-                question.questionBn.isBlank() || question.questionEn.isBlank() ||
-                    question.options.size != 4 || question.correctOption !in question.options.indices ||
-                    question.options.any { it.bn.isBlank() || it.en.isBlank() }
-            }
-        ) {
-            return "question requires bilingual text and four valid options"
-        }
-        return null
     }
 
     private data class GitHubContent(val content: String? = null)
