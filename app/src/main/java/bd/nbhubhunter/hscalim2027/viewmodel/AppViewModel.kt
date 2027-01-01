@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import bd.nbhubhunter.hscalim2027.data.AppRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 data class AppUiState(
@@ -39,6 +40,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
             uiState = uiState.copy(isOnline = true)
+            refresh()
         }
 
         override fun onLost(network: Network) {
@@ -71,6 +73,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
         runCatching { connectivity.registerDefaultNetworkCallback(networkCallback) }
+        viewModelScope.launch {
+            while (true) {
+                delay(SYNC_INTERVAL_MS)
+                refresh()
+            }
+        }
     }
 
     fun refresh() {
@@ -127,5 +135,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val DAY_MS = 24L * 60L * 60L * 1000L
+        const val SYNC_INTERVAL_MS = 15L * 60L * 1000L
     }
 }

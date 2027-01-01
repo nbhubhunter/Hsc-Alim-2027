@@ -17,6 +17,13 @@ export async function PUT(request: NextRequest) {
   const parsed = settingsSchema.safeParse(await request.json());
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message }, { status: 400 });
   const settings = parsed.data;
+  const current = await getAppSettings();
+  if (settings.databaseVersion < current.databaseVersion) {
+    return NextResponse.json({ error: "Database version cannot be rolled back." }, { status: 400 });
+  }
+  if (settings.apkUrl && !settings.apkUrl.startsWith("https://")) {
+    return NextResponse.json({ error: "APK URL must use HTTPS." }, { status: 400 });
+  }
   const now = Date.now();
   await Promise.all([
     setAppSetting("database_version", String(settings.databaseVersion)),

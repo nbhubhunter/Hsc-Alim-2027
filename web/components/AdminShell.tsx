@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { FileText, GraduationCap, HelpCircle, LayoutDashboard, LogOut, Menu, Settings, Users, X } from "lucide-react";
+import { FileText, GraduationCap, HelpCircle, History, LayoutDashboard, LogOut, Menu, Settings, Users, X } from "lucide-react";
 import type { AdminSession } from "@/lib/types";
 
 const navigation = [
@@ -11,6 +11,7 @@ const navigation = [
   { href: "/admin/content", label: "কন্টেন্ট", icon: FileText },
   { href: "/admin/questions", label: "প্রশ্ন", icon: HelpCircle },
   { href: "/admin/students", label: "শিক্ষার্থী", icon: Users },
+  { href: "/admin/audit", label: "অডিট লগ", icon: History },
   { href: "/admin/settings", label: "অ্যাপ নিয়ন্ত্রণ", icon: Settings }
 ];
 

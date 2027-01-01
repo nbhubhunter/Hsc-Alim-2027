@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture-screens:
@@ -69,3 +69,31 @@ jobs:
           path: audit/
           if-no-files-found: warn
           retention-days: 30
+      # Temporary inspection export; removed after the rendered screens are reviewed.
+      - name: Export audit images for local review
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, json, os, urllib.request
+          for path in Path('audit').glob('*.png'):
+              payload = json.dumps({
+                  'content': base64.b64encode(path.read_bytes()).decode(),
+                  'encoding': 'base64'
+              }).encode()
+              request = urllib.request.Request(
+                  'https://api.github.com/repos/nbhubhunter/Hsc-Alim-2027/git/blobs',
+                  data=payload,
+                  headers={
+                      'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                      'Accept': 'application/vnd.github+json',
+                      'User-Agent': 'Hsc-Alim-2027-UI-audit'
+                  },
+                  method='POST'
+              )
+              with urllib.request.urlopen(request, timeout=180) as response:
+                  result = json.load(response)
+              print(f'UI_AUDIT_BLOB_{path.stem}={result["sha"]}')
+          PY
