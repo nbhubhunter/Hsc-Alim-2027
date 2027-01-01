@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-01",
+  "items": [
+    {
+      "id": "notice-bmeb-board",
+      "type": "notice",
+      "category": "Alim",
+      "titleBn": "মাদ্রাসা বোর্ডের নোটিশ বোর্ড",
+      "titleEn": "Madrasah Education Board notice board",
+      "summaryBn": "আলিম ২০২৭-এর সরকারি নোটিশ ও আপডেটের জন্য অফিশিয়াল উৎস।",
+      "summaryEn": "Official source for Alim 2027 notices and updates.",
+      "bodyBn": "বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের নোটিশ বোর্ডে রেজিস্ট্রেশন, পরীক্ষার সময়সূচি ও অন্যান্য গুরুত্বপূর্ণ ঘোষণা প্রকাশ করা হয়। সর্বশেষ নোটিশের জন্য বোর্ডের ওয়েবসাইট দেখুন। এই অ্যাপ বোর্ডের ঘোষণার বিকল্প নয়।",
+      "bodyEn": "The Bangladesh Madrasah Education Board publishes registration, examination routine and other important announcements on its notice board. Check the official website for the latest notice. This app is not a substitute for the board announcement.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://bmeb.gov.bd/pages/notices",
+      "verified": true
+    },
+    {
+      "id": "notice-bmeb-registration",
+      "type": "notice",
+      "category": "Alim",
+      "titleBn": "আলিম শ্রেণির অনলাইনে ভর্তিকৃত শিক্ষার্থীদের রেজিস্ট্রেশন",
+      "titleEn": "Registration of online-admitted Alim students",
+      "summaryBn": "২০২৬–২০২৭ শিক্ষাবর্ষে একাদশ (আলিম) শ্রেণির রেজিস্ট্রেশন সংক্রান্ত বোর্ড নোটিশ।",
+      "summaryEn": "Board notice for Class XI (Alim) registration, academic session 2026–2027.",
+      "bodyBn": "বোর্ডের প্রকাশিত নোটিশ অনুযায়ী অনলাইনে ভর্তিকৃত শিক্ষার্থীদের রেজিস্ট্রেশন সংক্রান্ত নির্দেশনা দেখুন। নিজের প্রতিষ্ঠানের নোটিশ ও বোর্ডের সর্বশেষ নির্দেশনা মিলিয়ে নিন।",
+      "bodyEn": "Read the board notice about registration of students admitted online in Class XI (Alim) for the 2026–2027 academic session. Cross-check with your institution and the latest board instruction.",
+      "date": "",
+      "sourceUrl": "https://bmeb.gov.bd/pages/notices/6b066f3816ca1df4d9ebe49d",
+      "verified": true
+    },
+    {
+      "id": "syllabus-nctb",
+      "type": "syllabus",
+      "category": "General",
+      "titleBn": "এনসিটিবি কারিকুলাম ও পাঠ্যপুস্তক",
+      "titleEn": "NCTB curriculum and textbooks",
+      "summaryBn": "উচ্চ মাধ্যমিক স্তরের আনুষ্ঠানিক কারিকুলাম ও বিনামূল্যের পাঠ্যপুস্তক লিংক।",
+      "summaryEn": "Official higher-secondary curriculum and free textbook links.",
+      "bodyBn": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (এনসিটিবি)-এর ওয়েবসাইট থেকে উচ্চ মাধ্যমিক শ্রেণির কারিকুলাম, সিলেবাস ও পাঠ্যপুস্তকের ডাউনলোড লিংক দেখুন। HSC/Alim 2027-এর জন্য প্রযোজ্য শিক্ষাবর্ষ ও বিষয় কোড বোর্ডের নোটিশের সঙ্গে মিলিয়ে নিন।",
+      "bodyEn": "Visit the National Curriculum and Textbook Board (NCTB) website for higher-secondary curriculum, syllabus and free textbook download links. Match the applicable academic session and subject codes with your board notice for HSC/Alim 2027.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://nctb.gov.bd/",
+      "verified": true
+    },
+    {
+      "id": "syllabus-bmeb-marks",
+      "type": "syllabus",
+      "category": "Alim",
+      "titleBn": "আলিম সিলেবাস ও মানবণ্টন",
+      "titleEn": "Alim syllabus and marks distribution",
+      "summaryBn": "মাদ্রাসা বোর্ডের সিলেবাস/মানবণ্টন পৃষ্ঠায় অফিসিয়াল নথি দেখুন।",
+      "summaryEn": "Open the Madrasah Board's official syllabus and marks-distribution documents.",
+      "bodyBn": "আলিম পরীক্ষার বিষয় কাঠামো, প্রশ্ন ধরন ও নম্বর বণ্টনের জন্য বোর্ডের অফিসিয়াল নথি দেখুন। যেকোনো পুরোনো সিলেবাসকে ২০২৭ সালের সিলেবাস ধরে নেবেন না।",
+      "bodyEn": "Use the board's official documents for Alim subject structure, question pattern and marks distribution. Do not assume an older syllabus is the 2027 syllabus.",
+      "date": "",
+      "sourceUrl": "https://bmeb.gov.bd/site/view/commondoc/Syllabus%20and%20Marks%20Distribution",
+      "verified": false
+    },
+    {
+      "id": "routine-hsc-status",
+      "type": "routine",
+      "category": "HSC",
+      "titleBn": "HSC ২০২৭ রুটিন: অফিসিয়াল নিশ্চিতকরণ প্রয়োজন",
+      "titleEn": "HSC 2027 routine: official confirmation required",
+      "summaryBn": "অনিশ্চিত তারিখ অ্যাপে যোগ করা হয়নি; বোর্ডের নোটিশ দেখুন।",
+      "summaryEn": "No unverified date is embedded; check the board notice.",
+      "bodyBn": "২০২৭ সালের HSC রুটিন নিয়ে ভিন্ন ভিন্ন তথ্য পাওয়া যাচ্ছে। তাই এই সংস্করণে কোনো তারিখকে চূড়ান্ত হিসেবে দেখানো হয়নি। পরীক্ষা পরিকল্পনার আগে ঢাকা/অন্যান্য সাধারণ শিক্ষা বোর্ডের অফিসিয়াল সময়সূচি নোটিশ যাচাই করুন।",
+      "bodyEn": "Public sources contain conflicting HSC 2027 schedule information, so this release does not present a date as final. Verify the official general education board routine before planning.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://dshe.gov.bd/pages/notices",
+      "verified": false
+    },
+    {
+      "id": "routine-alim-status",
+      "type": "routine",
+      "category": "Alim",
+      "titleBn": "Alim ২০২৭ রুটিন: বোর্ড নোটিশ যাচাই করুন",
+      "titleEn": "Alim 2027 routine: verify the board notice",
+      "summaryBn": "আলিমের জন্য মাদ্রাসা বোর্ডের আলাদা অফিসিয়াল রুটিন প্রয়োজন।",
+      "summaryEn": "Alim candidates should use the Madrasah Board's own routine.",
+      "bodyBn": "আলিম পরীক্ষা সাধারণ HSC রুটিনের ওপর নির্ভর করে না। মাদ্রাসা শিক্ষা বোর্ডের অফিসিয়াল নোটিশ বোর্ডে প্রকাশিত সময়সূচিই অনুসরণ করুন; তৃতীয় পক্ষের তারিখ শুধু রেফারেন্স হিসেবে দেখুন।",
+      "bodyEn": "Alim candidates should not rely on the general HSC routine. Follow the routine published by the Bangladesh Madrasah Education Board; treat third-party dates only as references.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://bmeb.gov.bd/pages/notices",
+      "verified": false
+    },
+    {
+      "id": "service-result-portal",
+      "type": "service",
+      "category": "Result",
+      "titleBn": "অফিশিয়াল ফলাফল পোর্টাল",
+      "titleEn": "Official result portal",
+      "summaryBn": "ফলাফল প্রকাশিত হলে বোর্ডের অফিসিয়াল পোর্টাল থেকে যাচাই করুন।",
+      "summaryEn": "Verify published results on the official board portal.",
+      "bodyBn": "HSC/Alim ফলাফল প্রকাশিত হলে শিক্ষা বোর্ডের কমন রেজাল্ট পোর্টালে রোল ও রেজিস্ট্রেশন নম্বর দিয়ে যাচাই করুন। ২০২৭ সালের ফলাফল এখনো প্রকাশিত হয়নি—এটি একটি লিংক, ফলাফল নয়।",
+      "bodyEn": "When HSC/Alim results are published, verify them on the common education board result portal using your roll and registration number. The 2027 result is not published yet; this is a link, not a result.",
+      "date": "",
+      "sourceUrl": "https://eduboardresults.gov.bd/",
+      "verified": true
+    },
+    {
+      "id": "service-free-result-api",
+      "type": "service",
+      "category": "Result",
+      "titleBn": "ফ্রি Result API (পরীক্ষামূলক)",
+      "titleEn": "Free result API (experimental)",
+      "summaryBn": "API key ছাড়া তৃতীয় পক্ষের ফ্রি API; অফিসিয়াল পোর্টালে মিলিয়ে নিন।",
+      "summaryEn": "Third-party API without a key; cross-check the official portal.",
+      "bodyBn": "রিসার্চে পাওয়া ফ্রি Result API ব্যবহার করা যাবে, তবে এটি সরকারি অফিসিয়াল API নয়। সার্ভার না থাকলে বা ২০২৭ ফলাফল না থাকলে ফলাফল দেখাবে না। রোল/রেজিস্ট্রেশন নম্বর অ্যাপে সংরক্ষিত হয় না; অফিসিয়াল পোর্টালে যাচাই করুন।",
+      "bodyEn": "The free result API found during research can be used, but it is not an official government API. It will not show a result when the server is unavailable or the 2027 result is not published. Roll and registration numbers are not saved by the app; verify on the official portal.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://eboardresultsapp.com/api/",
+      "verified": false
+    },
+    {
+      "id": "service-textbooks",
+      "type": "service",
+      "category": "Books",
+      "titleBn": "বিনামূল্যে পাঠ্যপুস্তক",
+      "titleEn": "Free textbooks",
+      "summaryBn": "এনসিটিবি থেকে অফিসিয়াল ফ্রি PDF/ডাউনলোড লিংক।",
+      "summaryEn": "Official free textbook downloads from NCTB.",
+      "bodyBn": "পাঠ্যপুস্তক ডাউনলোডের জন্য এনসিটিবি-র অফিসিয়াল পৃষ্ঠা ব্যবহার করুন। অ্যাপ কোনো paid book store, বিজ্ঞাপন বা সাবস্ক্রিপশন যোগ করে না।",
+      "bodyEn": "Use NCTB's official page for textbook downloads. The app does not add paid book stores, advertisements or subscriptions.",
+      "date": "",
+      "sourceUrl": "https://nctb.gov.bd/",
+      "verified": true
+    },
+    {
+      "id": "service-gpa-calculator",
+      "type": "service",
+      "category": "Tools",
+      "titleBn": "GPA ক্যালকুলেটর",
+      "titleEn": "GPA calculator",
+      "summaryBn": "অফলাইনে গ্রেড পয়েন্ট ও চতুর্থ বিষয়ের bonus হিসাব করুন।",
+      "summaryEn": "Calculate grade points and fourth-subject bonus offline.",
+      "bodyBn": "ছয়টি main subject-এর গ্রেড এবং optional fourth subject নির্বাচন করুন। ফলাফল একটি estimate; নিজের marksheet ও বোর্ডের নিয়ম অনুযায়ী যাচাই করুন।",
+      "bodyEn": "Enter grades for six main subjects and the optional fourth subject. The result is an estimate; verify it against your marksheet and board rules.",
+      "date": "",
+      "sourceUrl": "http://www.educationboard.gov.bd/computer/grading_system.php",
+      "verified": true
+    },
+    {
+      "id": "source-bmeb",
+      "type": "source",
+      "category": "Sources",
+      "titleBn": "বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড",
+      "titleEn": "Bangladesh Madrasah Education Board",
+      "summaryBn": "Alim নোটিশ, অনলাইন সেবা ও ফলাফল সংক্রান্ত অফিসিয়াল ওয়েবসাইট।",
+      "summaryEn": "Official website for Alim notices, online services and results.",
+      "bodyBn": "রিসার্চের প্রধান অফিসিয়াল উৎস। নোটিশের তারিখ ও নথি বোর্ডের পৃষ্ঠায় যাচাই করুন।",
+      "bodyEn": "Primary official source used during research. Verify notice dates and documents on the board page.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://bmeb.gov.bd/",
+      "verified": true
+    },
+    {
+      "id": "source-nctb",
+      "type": "source",
+      "category": "Sources",
+      "titleBn": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড",
+      "titleEn": "National Curriculum and Textbook Board",
+      "summaryBn": "কারিকুলাম, সিলেবাস ও ফ্রি পাঠ্যপুস্তকের অফিসিয়াল উৎস।",
+      "summaryEn": "Official source for curriculum, syllabus and free textbooks.",
+      "bodyBn": "উচ্চ মাধ্যমিক স্তরের কারিকুলাম ও পাঠ্যপুস্তক সম্পর্কিত তথ্যের জন্য এই উৎস ব্যবহার করুন।",
+      "bodyEn": "Use this source for higher-secondary curriculum and textbook information.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://nctb.gov.bd/",
+      "verified": true
+    },
+    {
+      "id": "source-result-api",
+      "type": "source",
+      "category": "Sources",
+      "titleBn": "Education Board Result API ডকুমেন্টেশন",
+      "titleEn": "Education Board Result API documentation",
+      "summaryBn": "API key ছাড়া result lookup endpoint-এর ডকুমেন্টেশন।",
+      "summaryEn": "Documentation for the keyless result lookup endpoint.",
+      "bodyBn": "এই থার্ড-পার্টি ডকুমেন্টেশন শুধু ফ্রি API ব্যবহারের জন্য। ফলাফল অফিসিয়াল পোর্টালে যাচাই করুন; অ্যাপ কোনো paid service ব্যবহার করে না।",
+      "bodyEn": "This third-party documentation is for the free API only. Verify results on the official portal; the app does not use a paid service.",
+      "date": "2027-01-01",
+      "sourceUrl": "https://eboardresultsapp.com/api/",
+      "verified": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "practice-bangla-01",
+      "subject": "Bangla",
+      "questionBn": "নিচের কোনটি বিশেষ্য পদ?",
+      "questionEn": "Which word is a noun?",
+      "options": [
+        {"bn": "দৌড়ানো", "en": "Running"},
+        {"bn": "বই", "en": "Book"},
+        {"bn": "ভালো", "en": "Good"},
+        {"bn": "দ্রুত", "en": "Quickly"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "‘বই’ একটি বস্তুবাচক বিশেষ্য; অন্যগুলো ক্রিয়া/বিশেষণ/ক্রিয়া বিশেষণ হিসেবে ব্যবহৃত হতে পারে।",
+      "explanationEn": "‘Book’ is a common noun. The other words can function as a verb, adjective or adverb.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-english-01",
+      "subject": "English",
+      "questionBn": "সঠিক বাক্যটি কোনটি?",
+      "questionEn": "Which sentence is correct?",
+      "options": [
+        {"bn": "She go to school.", "en": "She go to school."},
+        {"bn": "She goes to school.", "en": "She goes to school."},
+        {"bn": "She going to school.", "en": "She going to school."},
+        {"bn": "She gone to school.", "en": "She gone to school."}
+      ],
+      "correctOption": 1,
+      "explanationBn": "Present simple tense-এ তৃতীয় ব্যক্তি একবচন subject-এর সঙ্গে verb-এ s/es হয়।",
+      "explanationEn": "In the present simple, a third-person singular subject takes an -s/-es verb form.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-english-02",
+      "subject": "English",
+      "questionBn": "‘Child’-এর plural form কোনটি?",
+      "questionEn": "What is the plural form of ‘child’?",
+      "options": [
+        {"bn": "Childs", "en": "Childs"},
+        {"bn": "Children", "en": "Children"},
+        {"bn": "Childes", "en": "Childes"},
+        {"bn": "Child", "en": "Child"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "‘Child’-এর irregular plural হলো ‘children’।",
+      "explanationEn": "The irregular plural of ‘child’ is ‘children’.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-ict-01",
+      "subject": "ICT",
+      "questionBn": "কোনটি input device?",
+      "questionEn": "Which one is an input device?",
+      "options": [
+        {"bn": "Monitor", "en": "Monitor"},
+        {"bn": "Keyboard", "en": "Keyboard"},
+        {"bn": "Printer", "en": "Printer"},
+        {"bn": "Speaker", "en": "Speaker"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "Keyboard ব্যবহারকারী থেকে computer-এ ডেটা প্রবেশ করায়, তাই এটি input device।",
+      "explanationEn": "A keyboard sends data from the user to the computer, so it is an input device.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-physics-01",
+      "subject": "Physics",
+      "questionBn": "বল (Force)-এর SI unit কোনটি?",
+      "questionEn": "What is the SI unit of force?",
+      "options": [
+        {"bn": "Joule", "en": "Joule"},
+        {"bn": "Watt", "en": "Watt"},
+        {"bn": "Newton", "en": "Newton"},
+        {"bn": "Pascal", "en": "Pascal"}
+      ],
+      "correctOption": 2,
+      "explanationBn": "বল-এর SI unit Newton (N)।",
+      "explanationEn": "The SI unit of force is the newton (N).",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-chemistry-01",
+      "subject": "Chemistry",
+      "questionBn": "পানির রাসায়নিক সংকেত কোনটি?",
+      "questionEn": "What is the chemical formula of water?",
+      "options": [
+        {"bn": "CO₂", "en": "CO₂"},
+        {"bn": "H₂O", "en": "H₂O"},
+        {"bn": "O₂", "en": "O₂"},
+        {"bn": "NaCl", "en": "NaCl"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "পানির অণুতে দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু থাকে: H₂O।",
+      "explanationEn": "A water molecule contains two hydrogen atoms and one oxygen atom: H₂O.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-biology-01",
+      "subject": "Biology",
+      "questionBn": "কোষের powerhouse কোনটি?",
+      "questionEn": "Which organelle is called the powerhouse of the cell?",
+      "options": [
+        {"bn": "Nucleus", "en": "Nucleus"},
+        {"bn": "Ribosome", "en": "Ribosome"},
+        {"bn": "Mitochondrion", "en": "Mitochondrion"},
+        {"bn": "Cell wall", "en": "Cell wall"}
+      ],
+      "correctOption": 2,
+      "explanationBn": "Mitochondrion-এ cellular respiration-এর মাধ্যমে ATP তৈরি হয়।",
+      "explanationEn": "Mitochondria produce ATP through cellular respiration.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-math-01",
+      "subject": "Higher Math",
+      "questionBn": "f(x) = x² হলে f'(x) কত?",
+      "questionEn": "If f(x) = x², what is f′(x)?",
+      "options": [
+        {"bn": "x", "en": "x"},
+        {"bn": "2x", "en": "2x"},
+        {"bn": "x²", "en": "x²"},
+        {"bn": "2", "en": "2"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "Power rule অনুযায়ী d(x²)/dx = 2x।",
+      "explanationEn": "Using the power rule, d(x²)/dx = 2x.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-accounting-01",
+      "subject": "Accounting",
+      "questionBn": "Assets = Liabilities + ?",
+      "questionEn": "Assets = Liabilities + ?",
+      "options": [
+        {"bn": "Revenue", "en": "Revenue"},
+        {"bn": "Owner's equity", "en": "Owner's equity"},
+        {"bn": "Expense", "en": "Expense"},
+        {"bn": "Drawings", "en": "Drawings"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "Accounting equation: Assets = Liabilities + Owner's equity.",
+      "explanationEn": "The accounting equation is Assets = Liabilities + Owner's equity.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-alim-quran-01",
+      "subject": "Alim",
+      "questionBn": "কুরআনে মোট কয়টি সূরা আছে?",
+      "questionEn": "How many surahs are there in the Quran?",
+      "options": [
+        {"bn": "112", "en": "112"},
+        {"bn": "114", "en": "114"},
+        {"bn": "116", "en": "116"},
+        {"bn": "120", "en": "120"}
+      ],
+      "correctOption": 1,
+      "explanationBn": "কুরআনের মোট সূরা সংখ্যা ১১৪।",
+      "explanationEn": "The Quran contains 114 surahs.",
+      "sourceUrl": ""
+    },
+    {
+      "id": "practice-alim-hadith-01",
+      "subject": "Alim",
+      "questionBn": "‘হাদিস’-এর মূল অর্থ কোনটি সবচেয়ে কাছাকাছি?",
+      "questionEn": "Which meaning is closest to ‘Hadith’?",
+      "options": [
+        {"bn": "নবীর কথা, কাজ ও মৌন সমর্থন", "en": "The sayings, actions and tacit approvals of the Prophet"},
+        {"bn": "শুধুমাত্র কবিতার সংগ্রহ", "en": "A collection of poems only"},
+        {"bn": "শুধুমাত্র গণিতের নিয়ম", "en": "Mathematical rules only"},
+        {"bn": "শুধুমাত্র historical dates", "en": "Historical dates only"}
+      ],
+      "correctOption": 0,
+      "explanationBn": "হাদিসে নবীর কথা, কাজ এবং মৌন সমর্থনের কথা আসে।",
+      "explanationEn": "Hadith includes the Prophet's sayings, actions and tacit approvals.",
+      "sourceUrl": ""
+    }
+  ]
+}
