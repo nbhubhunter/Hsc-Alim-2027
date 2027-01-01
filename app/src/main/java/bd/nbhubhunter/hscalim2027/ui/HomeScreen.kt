@@ -114,7 +114,10 @@ fun HomeScreen(
         } else {
             items(notices, key = { it.id }) { notice ->
                 GlassCard(onClick = { onNavigate("detail/${notice.id}") }) {
-                    GlassPill(typeLabel(notice.type))
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        GlassPill(typeLabel(notice.type))
+                        if (!notice.verified) GlassPill("Unverified / যাচাই প্রয়োজন")
+                    }
                     Spacer(Modifier.height(8.dp))
                     Text(notice.titleBn, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(notice.titleEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

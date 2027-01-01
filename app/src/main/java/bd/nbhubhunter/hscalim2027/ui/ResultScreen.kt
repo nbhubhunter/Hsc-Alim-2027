@@ -142,7 +142,7 @@ fun ResultScreen() {
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(14.dp))
-                Button(
+                OutlinedButton(
                     onClick = { showApiConsent = true },
                     enabled = roll.isNotBlank() && registration.isNotBlank() && !loading,
                     modifier = Modifier.fillMaxWidth()
@@ -154,7 +154,7 @@ fun ResultScreen() {
                     }
                 }
                 Spacer(Modifier.height(6.dp))
-                OutlinedButton(onClick = { openUrl(context, RemoteConfig.OFFICIAL_RESULT_URL) }, modifier = Modifier.fillMaxWidth()) {
+                Button(onClick = { openUrl(context, RemoteConfig.OFFICIAL_RESULT_URL) }, modifier = Modifier.fillMaxWidth()) {
                     Text("Official result portal ↗ / অফিসিয়াল পোর্টাল")
                 }
             }
@@ -188,7 +188,7 @@ fun ResultScreen() {
             title = { Text("Third-party result API? / তৃতীয় পক্ষের API?") },
             text = {
                 Text(
-                    "Your roll and registration number will be sent to an unofficial third-party service. They are not saved by this app, but the provider may log the request. Continue only if you accept this risk; use the official portal for the final result.",
+                    "আপনার রোল ও রেজিস্ট্রেশন নম্বর অনানুষ্ঠানিক তৃতীয় পক্ষের সার্ভিসে পাঠানো হবে। অ্যাপ এগুলো সংরক্ষণ করে না, তবে সার্ভিস request log করতে পারে। ঝুঁকিটি গ্রহণ করলে continuation করুন; চূড়ান্ত ফলাফলের জন্য official portal ব্যবহার করুন।\n\nYour roll and registration number will be sent to an unofficial third-party service. They are not saved by this app, but the provider may log the request. Continue only if you accept this risk; use the official portal for the final result.",
                     style = MaterialTheme.typography.bodyMedium
                 )
             },

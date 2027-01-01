@@ -126,6 +126,7 @@ private fun ContentCard(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     GlassPill(typeLabel(item.type))
                     if (item.verified) GlassPill("Verified ✓")
+                    else GlassPill("Unverified / যাচাই প্রয়োজন")
                 }
                 Text(item.titleBn, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(item.titleEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -293,7 +294,7 @@ fun SourcesScreen(items: List<ContentItemEntity>) {
         }
         items(sources, key = { it.id }) { source ->
             GlassCard(onClick = { openUrl(context, source.sourceUrl) }) {
-                GlassPill("Official / reference")
+                GlassPill(if (source.verified) "Official source ✓" else "Reference / unverified")
                 Text(source.titleBn, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(source.titleEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Text(source.summaryBn, style = MaterialTheme.typography.bodyMedium)

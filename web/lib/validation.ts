@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 const text = (max = 5000) => z.string().trim().max(max);
+const httpsUrl = z.string().url().max(2000).refine(
+  (value) => value.startsWith("https://"),
+  { message: "Only HTTPS links are allowed." }
+);
+const optionalHttpsUrl = z.union([z.literal(""), httpsUrl]).default("");
 
 export const loginSchema = z.object({
   email: z.string().trim().email().max(160),
@@ -18,7 +23,7 @@ export const contentSchema = z.object({
   bodyBn: text(10000).default(""),
   bodyEn: text(10000).default(""),
   date: text(40).default(""),
-  sourceUrl: z.union([z.literal(""), z.string().url().max(2000)]).default(""),
+  sourceUrl: optionalHttpsUrl,
   verified: z.boolean().default(false)
 });
 
@@ -31,7 +36,7 @@ export const questionSchema = z.object({
   correctOption: z.number().int().min(0).max(3),
   explanationBn: text(5000).default(""),
   explanationEn: text(5000).default(""),
-  sourceUrl: z.union([z.literal(""), z.string().url().max(2000)]).default("")
+  sourceUrl: optionalHttpsUrl
 });
 
 export const studentSchema = z.object({
@@ -51,6 +56,6 @@ export const studentSchema = z.object({
 export const settingsSchema = z.object({
   databaseVersion: z.coerce.number().int().min(1).max(1000000),
   maintenanceMode: z.boolean(),
-  apkUrl: z.union([z.literal(""), z.string().url().max(2000)]),
+  apkUrl: optionalHttpsUrl,
   siteName: text(120).min(1)
 });

@@ -5,7 +5,10 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.clip
+import androidx.compose.foundation.layout.shadow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,8 +25,6 @@ import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -97,26 +98,25 @@ fun GlassCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = RoundedCornerShape(28.dp)
+    val borderColor = if (androidx.compose.foundation.isSystemInDarkTheme()) {
+        Color.White.copy(alpha = 0.14f)
+    } else {
+        Color.White.copy(alpha = 0.78f)
+    }
+    // Explicit shape/background/border avoids rectangular content patches seen on
+    // some emulator/rendering combinations with elevated Material cards.
     val cardModifier = modifier
         .fillMaxWidth()
+        .shadow(2.dp, shape, clip = false)
+        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.82f), shape)
+        .border(BorderStroke(1.dp, borderColor), shape)
+        .clip(shape)
         .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-    Card(
-        modifier = cardModifier,
-        shape = shape,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
-        ),
-        border = BorderStroke(
-            1.dp,
-            if (androidx.compose.foundation.isSystemInDarkTheme()) {
-                Color.White.copy(alpha = 0.14f)
-            } else {
-                Color.White.copy(alpha = 0.78f)
-            }
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
-    ) {
-        Column(modifier = Modifier.padding(contentPadding), content = content)
+    Box(modifier = cardModifier) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(contentPadding),
+            content = content
+        )
     }
 }
 
@@ -213,8 +213,10 @@ fun OpenLinkButton(url: String, labelBn: String = "Official source", labelEn: St
 }
 
 fun openUrl(context: Context, url: String) {
+    val uri = Uri.parse(url)
+    if (uri.scheme != "https" && uri.scheme != "http") return
     runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
     }
 }
 

@@ -96,7 +96,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "hsc_alim_2027.db"
-                ).fallbackToDestructiveMigration().build().also { instance = it }
+                )
+                // Keep user data on upgrades. Add an explicit Room Migration for schema changes.
+                .build().also { instance = it }
             }
         }
     }

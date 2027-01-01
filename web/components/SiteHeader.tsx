@@ -13,7 +13,7 @@ const links = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/70 bg-white/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-5 px-5 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl h-[72px] items-center gap-5 px-5 py-3 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="HSC Alim 2027 হোম">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/20">
             <GraduationCap size={24} />
