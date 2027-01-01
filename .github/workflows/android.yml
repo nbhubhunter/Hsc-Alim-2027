@@ -31,11 +31,16 @@ jobs:
           ./gradlew --no-daemon assembleDebug > /tmp/hsc-alim-build.log 2>&1
           status=$?
           if [ "$status" -ne 0 ]; then
-            echo "Gradle build failed; diagnostic lines follow"
-            grep -E -i -A 4 -B 2 'error|failed|failure|what went wrong|could not|exception' /tmp/hsc-alim-build.log | head -160 || true
-            grep -E -i -A 4 -B 2 'error|failed|failure|what went wrong|could not|exception' /tmp/hsc-alim-build.log | head -120 | sed 's/%/%25/g' | while IFS= read -r line; do
+            echo "Gradle build failed; final diagnostic lines follow"
+            tail -100 /tmp/hsc-alim-build.log | sed 's/%/%25/g' | while IFS= read -r line; do
               echo "::error::$line"
             done
+            {
+              echo '### Gradle failure output'
+              echo '```text'
+              tail -120 /tmp/hsc-alim-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
           exit "$status"
       - name: Upload installable APK
