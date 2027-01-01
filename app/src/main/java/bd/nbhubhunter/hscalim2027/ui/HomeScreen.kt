@@ -161,13 +161,13 @@ private fun ServiceGrid(onNavigate: (String) -> Unit) {
 @Composable
 private fun ServiceCard(service: ServiceLink, modifier: Modifier, onClick: () -> Unit) {
     // Minimum height keeps the grid tidy; content can grow instead of being clipped.
-    GlassCard(modifier = modifier.heightIn(min = 176.dp), onClick = onClick) {
+    GlassCard(modifier = modifier.heightIn(min = 176.dp), onClick = onClick, contentPadding = 16.dp) {
         Icon(service.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
         Spacer(Modifier.height(10.dp))
         Text(service.titleBn, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         Text(service.titleEn, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        Text(service.descriptionBn, style = MaterialTheme.typography.bodySmall, maxLines = 3)
-        Text(service.descriptionEn, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+        Text(service.descriptionBn, style = MaterialTheme.typography.bodySmall)
+        Text(service.descriptionEn, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(10.dp))
         Text("Open ↗", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

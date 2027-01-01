@@ -10,9 +10,13 @@ Research date: **2027-01-01 (UTC)**. Web content was treated as reference data, 
 | Higher-secondary curriculum and free textbooks | [National Curriculum and Textbook Board](https://nctb.gov.bd/) | Official curriculum/textbook link; no paid bookstore is embedded |
 | General HSC notices | [Directorate of Secondary and Higher Education notices](https://dshe.gov.bd/pages/notices) | Official verification destination for HSC routine/notices |
 | Official result portal | [Education Board result publication](https://eduboardresults.gov.bd/) | Final result verification link |
-| Grade scale | [Education Board grading system](http://www.educationboard.gov.bd/computer/grading_system.php) | A+ through F grade-point reference for the offline estimator |
+| Grade scale | [Education Board grading system](https://www.educationboard.gov.bd/computer/grading_system.php) | A+ through F grade-point reference for the offline estimator |
+
+The fourth-subject bonus formula is **not verified as a universal board rule**. Both the Android calculator and website calculator label their output as an estimate; the marksheet and the relevant board's rules are final.
 
 The BMEB homepage was checked directly and contained a 2026–2027 Class XI (Alim) online-admission registration notice. The app links to that notice rather than claiming that registration is complete or that a fee is zero.
+
+A later official-source check on 2027-01-01 also found two BMEB documents for the 2027 Alim examination: the [Bangla 1st Paper syllabus notice](https://bmeb.gov.bd/pages/notices/69568ac9c4774958d7b6f739) (published 2025-12-05) and the [2027 Alim syllabus common document](https://bmeb.gov.bd/pages/common-documents/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AD-%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AE-%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%B0-%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A7%8D%E0%A6%AF%E0%A6%B8%E0%A7%82%E0%A6%9A%E0%A6%BF-zhu6pg-6a0a8f875d40ccedfd8e2805) (listed 2026-05-18). Their official URLs and dates are included as verified source metadata; no examination date is inferred from them.
 
 ## 2. Routine research analysis
 
@@ -47,7 +51,7 @@ Research found a keyless third-party result endpoint documented at [Education Bo
 https://api.bangladeshgov.org/?exam=&year=&board=&roll=&reg=
 ```
 
-The documentation describes SSC/HSC/JSC and board parameters, including Madrasah. The app maps Alim to the documented `hsc` exam family with the `madrasah` board, but labels this integration **experimental**. It does not claim that the endpoint is an official government API, that 2027 results exist, or that every response will be available. The official result portal is always offered as the final verification path. No roll or registration number is persisted by the app.
+The documentation describes SSC/HSC/JSC and board parameters, including Madrasah. The app maps Alim to the documented `hsc` exam family with the `madrasah` board, but labels this integration **experimental**. It does not claim that the endpoint is an official government API, that 2027 results exist, or that every response will be available. The official result portal is always offered as the final verification path. No roll or registration number is persisted by the app. Because the experimental endpoint uses a GET query, the Android screen now asks for explicit confirmation before sending those details and warns that the third party may log them.
 
 ## 5. Offline-first analysis
 

@@ -59,6 +59,34 @@
       "verified": false
     },
     {
+      "id": "syllabus-alim-2027-bangla",
+      "type": "syllabus",
+      "category": "Alim",
+      "titleBn": "২০২৫–২০২৬ শিক্ষাবর্ষে (পরীক্ষা ২০২৭) আলিম বাংলা ১ম পত্রের পাঠ্যক্রম",
+      "titleEn": "Alim Bangla 1st Paper syllabus for the 2027 examination",
+      "summaryBn": "মাদ্রাসা শিক্ষা বোর্ডের অফিসিয়াল notice (বিষয় কোড ২৩৬) এবং সংযুক্ত পাঠ্যক্রম document।",
+      "summaryEn": "Official Madrasah Board notice (subject code 236) and attached syllabus document.",
+      "bodyBn": "বোর্ডের অফিসিয়াল নোটিস পেজে প্রকাশিত নথি দেখুন এবং ডাউনলোড করা document-এর সর্বশেষ সংস্করণ যাচাই করুন। এই লিংকটি পরীক্ষার রুটিন নয়।",
+      "bodyEn": "Open the syllabus document attached to the board's official notice and verify the latest version. This link is not an examination routine.",
+      "date": "2025-12-05",
+      "sourceUrl": "https://bmeb.gov.bd/pages/notices/69568ac9c4774958d7b6f739",
+      "verified": true
+    },
+    {
+      "id": "syllabus-alim-2027-common",
+      "type": "syllabus",
+      "category": "Alim",
+      "titleBn": "২০২৭ সালের আলিম পরীক্ষার পাঠ্যসূচি — কমন ডকুমেন্ট",
+      "titleEn": "Alim 2027 examination syllabus — common document",
+      "summaryBn": "বোর্ডের অফিসিয়াল common-documents পেজে প্রকাশিত ২০২৭ Alim syllabus entry।",
+      "summaryEn": "Official 2027 Alim syllabus entry on the board's common-documents page.",
+      "bodyBn": "অফিসিয়াল পেজ থেকে document/download লিংক খুলুন। পেজের প্রকাশের তারিখ ও attached file মিলিয়ে দেখুন; তৃতীয় পক্ষের सारांशের ওপর নির্ভর করবেন না।",
+      "bodyEn": "Open the document/download link on the official page and check its publication date and attachment. Do not rely on a third-party summary.",
+      "date": "2026-05-18",
+      "sourceUrl": "https://bmeb.gov.bd/pages/common-documents/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AD-%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%B2%E0%A6%BF%E0%A6%AE-%E0%A6%AA%E0%A6%B0%E0%A7%80%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE%E0%A6%B0-%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A7%8D%E0%A6%AF%E0%A6%B8%E0%A7%82%E0%A6%9A%E0%A6%BF-zhu6pg-6a0a8f875d40ccedfd8e2805",
+      "verified": true
+    },
+    {
       "id": "routine-hsc-status",
       "type": "routine",
       "category": "HSC",
@@ -94,8 +122,8 @@
       "titleEn": "Official result portal",
       "summaryBn": "ফলাফল প্রকাশিত হলে বোর্ডের অফিসিয়াল পোর্টাল থেকে যাচাই করুন।",
       "summaryEn": "Verify published results on the official board portal.",
-      "bodyBn": "HSC/Alim ফলাফল প্রকাশিত হলে শিক্ষা বোর্ডের কমন রেজাল্ট পোর্টালে রোল ও রেজিস্ট্রেশন নম্বর দিয়ে যাচাই করুন। ২০২৭ সালের ফলাফল এখনো প্রকাশিত হয়নি—এটি একটি লিংক, ফলাফল নয়।",
-      "bodyEn": "When HSC/Alim results are published, verify them on the common education board result portal using your roll and registration number. The 2027 result is not published yet; this is a link, not a result.",
+      "bodyBn": "HSC/Alim ফলাফল প্রকাশিত হলে শিক্ষা বোর্ডের কমন রেজাল্ট পোর্টালে রোল ও রেজিস্ট্রেশন নম্বর দিয়ে যাচাই করুন। ফলাফল প্রকাশের status official portal-এ দেখুন—এই লিংক নিজেই ফলাফল নয়।",
+      "bodyEn": "When HSC/Alim results are published, verify them on the common education board result portal using your roll and registration number. Check the publication status on the official portal; this link is not a result.",
       "date": "",
       "sourceUrl": "https://eduboardresults.gov.bd/",
       "verified": true
@@ -108,8 +136,8 @@
       "titleEn": "Free result API (experimental)",
       "summaryBn": "API key ছাড়া তৃতীয় পক্ষের ফ্রি API; অফিসিয়াল পোর্টালে মিলিয়ে নিন।",
       "summaryEn": "Third-party API without a key; cross-check the official portal.",
-      "bodyBn": "রিসার্চে পাওয়া ফ্রি Result API ব্যবহার করা যাবে, তবে এটি সরকারি অফিসিয়াল API নয়। সার্ভার না থাকলে বা ২০২৭ ফলাফল না থাকলে ফলাফল দেখাবে না। রোল/রেজিস্ট্রেশন নম্বর অ্যাপে সংরক্ষিত হয় না; অফিসিয়াল পোর্টালে যাচাই করুন।",
-      "bodyEn": "The free result API found during research can be used, but it is not an official government API. It will not show a result when the server is unavailable or the 2027 result is not published. Roll and registration numbers are not saved by the app; verify on the official portal.",
+      "bodyBn": "রিসার্চে পাওয়া ফ্রি Result API ব্যবহার করা যাবে, তবে এটি সরকারি অফিসিয়াল API নয়। সার্ভার unavailable থাকলে বা ফলাফল না থাকলে দেখাবে না। রোল/রেজিস্ট্রেশন নম্বর তৃতীয় পক্ষের কাছে request-এর মাধ্যমে যায় এবং অ্যাপে সংরক্ষিত হয় না; অফিসিয়াল পোর্টালে যাচাই করুন।",
+      "bodyEn": "The free result API found during research can be used, but it is not an official government API. It will not show a result when the server is unavailable or no result exists. Roll and registration numbers are sent to the third party with the request and are not saved by the app; verify on the official portal.",
       "date": "2027-01-01",
       "sourceUrl": "https://eboardresultsapp.com/api/",
       "verified": false
@@ -136,11 +164,11 @@
       "titleEn": "GPA calculator",
       "summaryBn": "অফলাইনে গ্রেড পয়েন্ট ও চতুর্থ বিষয়ের bonus হিসাব করুন।",
       "summaryEn": "Calculate grade points and fourth-subject bonus offline.",
-      "bodyBn": "ছয়টি main subject-এর গ্রেড এবং optional fourth subject নির্বাচন করুন। ফলাফল একটি estimate; নিজের marksheet ও বোর্ডের নিয়ম অনুযায়ী যাচাই করুন।",
-      "bodyEn": "Enter grades for six main subjects and the optional fourth subject. The result is an estimate; verify it against your marksheet and board rules.",
+      "bodyBn": "ছয়টি main subject-এর গ্রেড এবং optional fourth subject নির্বাচন করুন। গ্রেড স্কেল বোর্ডের রেফারেন্স থেকে জানা যায়, কিন্তু চতুর্থ বিষয়ের bonus formula সব বোর্ডে যাচাই করা হয়নি। ফলাফল estimate; নিজের marksheet ও বোর্ডের নিয়ম অনুযায়ী যাচাই করুন।",
+      "bodyEn": "Enter grades for six main subjects and the optional fourth subject. The grade scale has an official reference, but the fourth-subject bonus formula is not verified for every board. The result is an estimate; verify it against your marksheet and board rules.",
       "date": "",
-      "sourceUrl": "http://www.educationboard.gov.bd/computer/grading_system.php",
-      "verified": true
+      "sourceUrl": "https://www.educationboard.gov.bd/computer/grading_system.php",
+      "verified": false
     },
     {
       "id": "source-bmeb",

@@ -45,8 +45,8 @@ fun GpaScreen() {
         }
         item {
             InfoBanner(
-                "ছয়টি main subject-এর grade দিন। optional fourth subject থাকলে grade দিন; bonus শুধু 2.00-এর উপরের অংশ।",
-                "Enter six main-subject grades. If you have an optional fourth subject, enter its grade; only points above 2.00 are bonus."
+                "ছয়টি main subject-এর grade দিন। fourth-subject bonus formula সব বোর্ডে verified নয়; ফলাফল estimate।",
+                "Enter six main-subject grades. The fourth-subject bonus formula is not verified for every board; the result is an estimate."
             )
         }
         items(6) { index ->
@@ -116,7 +116,7 @@ fun GpaScreen() {
                         Text("At least one main subject is F. Verify the official pass/fail rule.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     }
                     Text(
-                        "Formula: (main grade points + max(fourth point − 2, 0)) ÷ 6, capped at 5.00. This is an estimate; your marksheet and board rules are final.",
+                        "Formula: (main grade points + max(fourth point − 2, 0)) ÷ 6, capped at 5.00. The bonus formula is unverified for some boards; your marksheet and board rules are final.",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -126,7 +126,7 @@ fun GpaScreen() {
             GlassCard {
                 Text("Grade scale / গ্রেড স্কেল", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text("A+ = 5.00 • A = 4.00 • A- = 3.50 • B = 3.00\nC = 2.00 • D = 1.00 • F = 0.00", style = MaterialTheme.typography.bodyMedium)
-                OpenLinkButton("http://www.educationboard.gov.bd/computer/grading_system.php", "Board grading reference", "Board grading reference")
+                OpenLinkButton("https://www.educationboard.gov.bd/computer/grading_system.php", "Board grading reference", "Board grading reference")
             }
         }
     }

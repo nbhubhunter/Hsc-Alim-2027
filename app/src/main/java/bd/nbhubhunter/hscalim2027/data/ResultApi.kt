@@ -32,8 +32,10 @@ class ResultApi {
         registration: String
     ): ResultLookup = withContext(Dispatchers.IO) {
         try {
-            // The documented endpoint uses hsc for HSC and the madrasah board for Alim.
-            val apiExam = if (exam == "alim") "hsc" else "hsc"
+            // The documented endpoint uses the hsc exam family; Alim uses the madrasah board.
+            val apiExam = if (exam == "alim" || exam == "hsc") "hsc" else {
+                throw IllegalArgumentException("Unsupported examination")
+            }
             val url = "https://api.bangladeshgov.org/?exam=$apiExam" +
                 "&year=${encode(year)}&board=${encode(board)}" +
                 "&roll=${encode(roll)}&reg=${encode(registration)}"

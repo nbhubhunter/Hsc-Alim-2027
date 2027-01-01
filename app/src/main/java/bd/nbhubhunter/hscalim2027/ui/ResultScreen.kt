@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -21,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,10 +59,22 @@ fun ResultScreen() {
     var roll by remember { mutableStateOf("") }
     var registration by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
+    var showApiConsent by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<ResultLookup?>(null) }
     val scope = rememberCoroutineScope()
     val api = remember { ResultApi() }
     val context = LocalContext.current
+
+    fun requestApiResult() {
+        if (loading) return
+        showApiConsent = false
+        loading = true
+        result = null
+        scope.launch {
+            result = api.lookup(exam, "2027", board, roll, registration)
+            loading = false
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.padding(horizontal = 16.dp),
@@ -77,8 +91,8 @@ fun ResultScreen() {
         }
         item {
             InfoBanner(
-                "২০২৭ সালের ফলাফল এখনো প্রকাশিত হয়নি। API সরকারি নয়; ফলাফল অফিসিয়াল পোর্টালে মিলিয়ে নিন।",
-                "The 2027 result is not published yet. The API is third-party; cross-check the official portal."
+                "API সরকারি নয় এবং রোল/রেজিস্ট্রেশন তৃতীয় পক্ষের কাছে যায়। official portal-এ ফলাফল যাচাই করুন।",
+                "The API is third-party and receives roll/registration details. Verify the result on the official portal."
             )
         }
         item {
@@ -129,14 +143,7 @@ fun ResultScreen() {
                 )
                 Spacer(Modifier.height(14.dp))
                 Button(
-                    onClick = {
-                        loading = true
-                        result = null
-                        scope.launch {
-                            result = api.lookup(exam, "2027", board, roll, registration)
-                            loading = false
-                        }
-                    },
+                    onClick = { showApiConsent = true },
                     enabled = roll.isNotBlank() && registration.isNotBlank() && !loading,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -168,11 +175,30 @@ fun ResultScreen() {
             GlassCard {
                 Text("Privacy / গোপনীয়তা", style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                 Text(
-                    "Roll and registration numbers are used only for this request and are not saved in the app database.",
+                    "Roll and registration numbers are not saved in the app database. The experimental API receives them with the request and may log them; prefer the official portal.",
                     style = MaterialTheme.typography.bodySmall
                 )
             }
         }
+    }
+
+    if (showApiConsent) {
+        AlertDialog(
+            onDismissRequest = { showApiConsent = false },
+            title = { Text("Third-party result API? / তৃতীয় পক্ষের API?") },
+            text = {
+                Text(
+                    "Your roll and registration number will be sent to an unofficial third-party service. They are not saved by this app, but the provider may log the request. Continue only if you accept this risk; use the official portal for the final result.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { requestApiResult() }) { Text("Continue / চালিয়ে যান") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showApiConsent = false }) { Text("Cancel / বাতিল") }
+            }
+        )
     }
 }
 
